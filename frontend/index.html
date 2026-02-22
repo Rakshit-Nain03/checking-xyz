@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HotelX - Book Your Stay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="images/HotelX logo on checkered background.png" alt="HotelX Logo" class="logo-img">
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <div class="auth-buttons">
+          <button class="btn btn-secondary" id="loginBtn">Login</button>
+          <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+          <button class="btn btn-danger" id="logoutBtn" style="display: none;">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Premium Stays • Trusted Hosts</div>
+      <h1>
+        <span class="sr-only">HotelX Escapes</span>
+        <img src="images/HotelX logo on checkered background.png" alt="HotelX" class="hero-logo">
+      </h1>
+      <p>Discover signature stays across Delhi, Mumbai, Bangalore, and Kolkata.</p>
+      <p class="hero-subtext">Curated rooms, seamless bookings, and city-ready comfort for every trip.</p>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="search-section">
+    <div class="search-container">
+      <h2>Search Hotels</h2>
+      <form id="searchForm" class="search-form">
+        <div class="form-group">
+          <label for="location">Location</label>
+          <select id="location" required>
+            <option value="">Select Location</option>
+            <option value="delhi">Delhi</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="kolkata">Kolkata</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="checkIn">Check-In Date</label>
+          <input type="date" id="checkIn" required>
+        </div>
+
+        <div class="form-group">
+          <label for="checkOut">Check-Out Date</label>
+          <input type="date" id="checkOut" required>
+        </div>
+
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <input type="number" id="guests" min="1" max="10" value="1" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary search-btn">Search</button>
+      </form>
+    </div>
+  </section>
+
+    <!-- Offers Section -->
+    <section class="offers-section">
+      <div class="offers-container">
+        <div class="offers-header">
+          <h2>Limited-Time Offers</h2>
+          <p>Grab these deals before they are gone</p>
+        </div>
+        <div class="offers-marquee" aria-label="Hotel offers carousel">
+          <div class="offers-track">
+            <div class="offer-card">
+              <div class="offer-tag">Early Bird</div>
+              <h3>15% off on advance bookings</h3>
+              <p>Book 14+ days ahead and save on every stay.</p>
+              <span class="offer-valid">Valid all locations</span>
+            </div>
+            <div class="offer-card">
+              <div class="offer-tag">Weekend Flash</div>
+              <h3>20% off Fri–Sun</h3>
+              <p>Perfect for short getaways with late checkout.</p>
+              <span class="offer-valid">Limited slots</span>
+            </div>
+            <div class="offer-card">
+              <div class="offer-tag">Stay More</div>
+              <h3>Stay 3, Pay for 2</h3>
+              <p>Extend your stay and enjoy an extra night on us.</p>
+              <span class="offer-valid">Select properties</span>
+            </div>
+            <div class="offer-card">
+              <div class="offer-tag">Perks</div>
+              <h3>Free breakfast + late checkout</h3>
+              <p>Complimentary breakfast and 2 PM checkout on all bookings.</p>
+              <span class="offer-valid">Weekdays only</span>
+            </div>
+            <!-- duplicated set for seamless scroll -->
+            <div class="offer-card">
+              <div class="offer-tag">Early Bird</div>
+              <h3>15% off on advance bookings</h3>
+              <p>Book 14+ days ahead and save on every stay.</p>
+              <span class="offer-valid">Valid all locations</span>
+            </div>
+            <div class="offer-card">
+              <div class="offer-tag">Weekend Flash</div>
+              <h3>20% off Fri–Sun</h3>
+              <p>Perfect for short getaways with late checkout.</p>
+              <span class="offer-valid">Limited slots</span>
+            </div>
+            <div class="offer-card">
+              <div class="offer-tag">Stay More</div>
+              <h3>Stay 3, Pay for 2</h3>
+              <p>Extend your stay and enjoy an extra night on us.</p>
+              <span class="offer-valid">Select properties</span>
+            </div>
+            <div class="offer-card">
+              <div class="offer-tag">Perks</div>
+              <h3>Free breakfast + late checkout</h3>
+              <p>Complimentary breakfast and 2 PM checkout on all bookings.</p>
+              <span class="offer-valid">Weekdays only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- Results Section -->
+  <section class="results-section" id="resultsSection" style="display: none;">
+    <div class="results-container">
+      <h2>Available Hotels</h2>
+      <div class="hotels-grid" id="hotelsGrid">
+        <!-- Hotels will be populated here -->
+      </div>
+      <button class="btn btn-secondary show-more-btn" id="showMoreBtn" style="display: none;">Show More</button>
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close" id="closeLogin">&times;</span>
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="email" placeholder="Email" id="loginEmail" required>
+        <input type="password" placeholder="Password" id="loginPassword" required>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p class="form-text">Don't have an account? <a href="#" id="switchToSignup">Sign up here</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close" id="closeSignup">&times;</span>
+      <h2>Sign Up</h2>
+      <form id="signupForm">
+        <input type="text" placeholder="Full Name" id="signupName" required>
+        <input type="email" placeholder="Email" id="signupEmail" required>
+        <input type="password" placeholder="Password" id="signupPassword" required>
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+        <p class="form-text">Already have an account? <a href="#" id="switchToLogin">Login here</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close" id="closeBooking">&times;</span>
+      <h2>Confirm Booking</h2>
+      <div id="bookingDetails"></div>
+      <button id="confirmBookingBtn" class="btn btn-primary">Confirm Booking</button>
+    </div>
+  </div>
+
+  <!-- Hotel Detail View Modal -->
+  <div id="detailModal" class="modal" style="display: none;">
+    <div class="modal-content modal-detail">
+      <span class="close" id="closeDetail">&times;</span>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

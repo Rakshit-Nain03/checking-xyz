@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - HotelX</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="images/HotelX logo on checkered background.png" alt="HotelX Logo" class="logo-img">
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="user-chip profile-toggle" id="profileToggle">
+          <div class="avatar" id="adminInitial">AX</div>
+          <div class="user-meta">
+            <span class="label">Admin</span>
+            <span id="adminName"></span>
+          </div>
+          <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5.5 7.5L10 12l4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="profile-menu hidden" id="profileMenu">
+          <div class="profile-info">
+            <div class="avatar large" id="adminAvatar">AX</div>
+            <div>
+              <div class="name" id="adminNameMenu"></div>
+              <div class="email" id="adminEmailMenu"></div>
+            </div>
+          </div>
+          <button class="menu-btn" id="manageAccountBtn">Manage Account</button>
+          <button class="menu-btn danger" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li><a href="#" class="menu-item active" data-section="add-room">Add Room</a></li>
+        <li><a href="#" class="menu-item" data-section="manage-rooms">Manage Rooms</a></li>
+        <li><a href="#" class="menu-item" data-section="bookings">Bookings</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+      <div class="admin-hero">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>Control Center</h1>
+          <p class="sub">Track rooms, edit listings, and manage bookings in one place.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="refreshData" class="btn btn-ghost">Refresh</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p class="label">Total Rooms</p>
+          <h3 id="statRooms">--</h3>
+          <span class="hint">Across all locations</span>
+        </div>
+        <div class="stat-card">
+          <p class="label">Bookings</p>
+          <h3 id="statBookings">--</h3>
+          <span class="hint">All time</span>
+        </div>
+        <div class="stat-card">
+          <p class="label">Available Today</p>
+          <h3 id="statAvailable">--</h3>
+          <span class="hint">Free to book</span>
+        </div>
+      </div>
+
+      <!-- Add Room Section -->
+      <section id="add-room" class="admin-section active">
+        <h2>Add New Hotel Room</h2>
+        <form id="addRoomForm" class="admin-form">
+          <input type="text" placeholder="Room Name" id="roomName" required>
+          <select id="roomLocation" required>
+            <option value="">Select Location</option>
+            <option value="delhi">Delhi</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="kolkata">Kolkata</option>
+          </select>
+          <input type="number" placeholder="Price (per night)" id="roomPrice" required>
+          <input type="number" placeholder="Capacity (guests)" id="roomCapacity" required>
+          <textarea placeholder="Description" id="roomDescription"></textarea>
+          <input type="text" placeholder="Amenities (comma separated)" id="roomAmenities">
+          <input type="text" placeholder="Image URL" id="roomImage">
+          <button type="submit" class="btn btn-primary">Add Room</button>
+        </form>
+        <div id="addRoomMessage"></div>
+      </section>
+
+      <!-- Manage Rooms Section -->
+      <section id="manage-rooms" class="admin-section">
+        <h2>Manage Rooms</h2>
+        <div class="toolbar">
+          <select id="filterLocation">
+            <option value="">All locations</option>
+            <option value="delhi">Delhi</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="kolkata">Kolkata</option>
+          </select>
+          <input type="text" id="searchRoom" placeholder="Search by name...">
+        </div>
+        <div id="roomsList" class="rooms-list">
+          <!-- Rooms will be loaded here -->
+        </div>
+      </section>
+
+      <!-- Bookings Section -->
+      <section id="bookings" class="admin-section">
+        <h2>All Bookings</h2>
+        <div id="bookingsList" class="bookings-list">
+          <!-- Bookings will be loaded here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Room Modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Room</h3>
+        <button id="closeEdit" class="btn btn-ghost">Close</button>
+      </div>
+      <form id="editRoomForm" class="admin-form">
+        <input type="text" placeholder="Room Name" id="editRoomName" required>
+        <select id="editRoomLocation" required>
+          <option value="delhi">Delhi</option>
+          <option value="mumbai">Mumbai</option>
+          <option value="bangalore">Bangalore</option>
+          <option value="kolkata">Kolkata</option>
+        </select>
+        <input type="number" placeholder="Price (per night)" id="editRoomPrice" required>
+        <input type="number" placeholder="Capacity (guests)" id="editRoomCapacity" required>
+        <textarea placeholder="Description" id="editRoomDescription"></textarea>
+        <input type="text" placeholder="Amenities (comma separated)" id="editRoomAmenities">
+        <input type="text" placeholder="Image URL" id="editRoomImage">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manage Account Modal -->
+  <div id="accountModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Manage Account</h3>
+        <button id="closeAccount" class="btn btn-ghost">Close</button>
+      </div>
+      <form id="accountForm" class="admin-form">
+        <input type="text" placeholder="Name" id="accountName" required>
+        <input type="email" placeholder="Email" id="accountEmail" required>
+        <input type="password" placeholder="New Password (optional)" id="accountPassword">
+        <input type="text" placeholder="Avatar Image URL (optional)" id="accountAvatar">
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings - HotelX</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="images/HotelX logo on checkered background.png" alt="HotelX Logo" class="logo-img">
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <span id="userName"></span>
+        <button class="btn btn-danger" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bookings Section -->
+  <section class="my-bookings-section">
+    <div class="bookings-container">
+      <h2>My Bookings</h2>
+      <div id="myBookingsList" class="bookings-list">
+        <!-- Bookings will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <script src="js/mybookings.js"></script>
+</body>
+</html>
